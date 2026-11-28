@@ -601,7 +601,9 @@ dt { color:var(--tau-muted); font-family:var(--tau-font-display); } dd { margin:
 
   function jump(id) {
     if (!idPattern.test(id) || id === current()) return;
-    if (window.confirm('打开此会话？请先确认当前输入框中的草稿和附件已经处理。')) location.assign('/c/' + id);
+    close(false);
+    if (typeof tauOpenConversation === 'function') tauOpenConversation(id);
+    else location.assign('/c/' + id);
   }
   function position() {
     if (!opened) return;

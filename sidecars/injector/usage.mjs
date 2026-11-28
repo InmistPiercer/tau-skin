@@ -288,7 +288,7 @@ function addRecent(target, recent, cutoff) {
   else addTotals(target, { input:last.input - earlier.input, cache:last.cache - earlier.cache, output:last.output - earlier.output });
 }
 
-export function summarize(files, now = Date.now(), liveStates = null) {
+export function summarize(files, now = Date.now(), liveStates = null, recentIds = null) {
   const cursor = calendarStartFor(now);
   const calendarStart = localDay(cursor);
   const days = Array.from({ length: 18 * 7 }, () => {
@@ -303,11 +303,17 @@ export function summarize(files, now = Date.now(), liveStates = null) {
   const contexts = {};
   const states = {};
   const waitSeconds = {};
+  const titles = {};
+  const hiddenIds = new Set();
   const fiveHours = tally();
   const week = tally();
   const allTime = tally();
   const projectCounts = new Map();
   const projectCountsComplete = liveStates?.complete === true;
+  const recordTitle = id => {
+    const title = liveStates?.get(id)?.title;
+    if (title) titles[id] = title;
+  };
   const weekStart = new Date(now);
   weekStart.setHours(0, 0, 0, 0);
   weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 6) % 7));
@@ -320,7 +326,10 @@ export function summarize(files, now = Date.now(), liveStates = null) {
       file.rows, now, calendarStart, file.trailing);
     if (summary.allTime) addTotals(allTime, summary.allTime);
     const todayUsage = summary.daily.get(today);
-    if (todayUsage && total(todayUsage)) top.push({ id, title:liveStates?.get(id)?.title, total:total(todayUsage) });
+    if (todayUsage && total(todayUsage)) {
+      top.push({ id, title:liveStates?.get(id)?.title, total:total(todayUsage) });
+      recordTitle(id);
+    }
     for (const [day, totals] of summary.daily) {
       const bucket = calendar.get(day);
       if (bucket) addTotals(bucket, totals);
@@ -340,21 +349,30 @@ export function summarize(files, now = Date.now(), liveStates = null) {
       waiting++;
       waitSeconds[id] = Math.floor(age / 1000);
       states[id] = age >= 20_000 ? 'approval' : 'waiting';
+      recordTitle(id);
+      if (projectCountsComplete && !liveStates.has(id)) hiddenIds.add(id);
       if (age >= 20_000) alerts.push({ id, kind: 'approval', seconds: Math.floor(age / 1000) });
     } else if (active) {
       running++;
       states[id] = lastActivity && age >= 8 * MINUTE ? 'stalled' : 'working';
+      recordTitle(id);
+      if (projectCountsComplete && !liveStates.has(id)) hiddenIds.add(id);
       if (lastActivity && age >= 8 * MINUTE) alerts.push({ id, kind: 'stalled', seconds: Math.floor(age / 1000) });
     }
   }
   for (const [id, state] of liveStates || []) {
-    if (!files.has(id) && (state?.state ?? state) === 'RUN_STATE_RUNNING') { running++; states[id] = 'working'; }
+    if (!files.has(id) && (state?.state ?? state) === 'RUN_STATE_RUNNING') { running++; states[id] = 'working'; recordTitle(id); }
     if (projectCountsComplete && typeof state?.projectId === 'string' && state.projectId && !state.archived) {
       projectCounts.set(state.projectId, (projectCounts.get(state.projectId) || 0) + 1);
     }
   }
+  for (const id of recentIds || []) {
+    recordTitle(id);
+    if (projectCountsComplete && !liveStates.has(id)) hiddenIds.add(id);
+  }
   return {
     today: calendar.get(today), days, fiveHours, week, allTime, running, waiting, rates, contexts, states, waitSeconds,
+    titles, hiddenIds: [...hiddenIds],
     projectCounts:Object.fromEntries(projectCounts), projectCountsComplete, estimated:true,
     todayCount: liveStates?.complete && [...liveStates.values()].every(row => Number.isFinite(row.createdAt))
       ? [...liveStates.values()].filter(row => localDay(row.createdAt) === today).length : null,
@@ -385,10 +403,12 @@ export async function readLiveStates(env = process.env) {
         const rawProject = row.projectId || row.metadata?.projectId || row.annotations?.projectId;
         const projectId = typeof rawProject === 'string' && rawProject.trim() ? rawProject.trim() : undefined;
         const archived = Boolean(row.archived || row.metadata?.archived);
+        const rawTitle = [row.annotations?.title, row.title, row.metadata?.title]
+          .find(v => typeof v === 'string' && v.trim());
         result.set(row.id, {
           state: row.state?.runState,
           createdAt: Date.parse(row.metadata?.createTime),
-          title: typeof row.annotations?.title === 'string' ? row.annotations.title.trim().slice(0, 100) : undefined,
+          title: rawTitle ? rawTitle.trim().slice(0, 100) : undefined,
           ...(projectId ? { projectId } : {}),
           ...(archived ? { archived: true } : {}),
         });
@@ -407,6 +427,7 @@ export function createUsageMonitor({ brain = BRAIN, quota = readQuotaConnection,
   const tracker = readPaceHistory(pacePath).then(createPaceTracker);
   let savedQuota;
   let previousStates = {};
+  let recentActive = new Map(); // id -> ticks remaining to keep title in snapshot after finishing
   return {
     async refresh(now = Date.now()) {
       const directories = await readdir(brain, { withFileTypes: true }).catch(() => null);
@@ -440,8 +461,16 @@ export function createUsageMonitor({ brain = BRAIN, quota = readQuotaConnection,
           }
         }
       }
-      const result = summarize(files, now, await liveRequest);
+      const result = summarize(files, now, await liveRequest, recentActive.keys());
       const turnEnded = Object.keys(previousStates).some(id => ['working', 'stalled', 'waiting', 'approval'].includes(previousStates[id]) && !result.states[id]);
+      for (const [id, ttl] of [...recentActive]) {
+        if (ttl <= 1) recentActive.delete(id);
+        else recentActive.set(id, ttl - 1);
+      }
+      for (const id of Object.keys(previousStates)) {
+        if (!result.states[id]) recentActive.set(id, 3);
+      }
+      for (const id of Object.keys(result.states)) recentActive.set(id, 3);
       previousStates = result.states;
       const response = await refreshQuota(now, turnEnded);
       const rawQuota = response?.groups ? response : response?.quota ?? null;

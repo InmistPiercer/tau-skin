@@ -722,4 +722,39 @@ test('Home cache hydrates numerals and resume cards immediately and expires stal
   const runtimeSrc = await readFile(`${SKIN_DIR}/runtime.js`, 'utf8');
   assert.match(runtimeSrc, /recordTouchesHome/);
   assert.match(runtimeSrc, /runRouteBurst/);
+
+  const known = new Map([[id, '缓存记忆标题']]);
+  assert.equal(scope.tauConversationTitle(id, { titles: { [id]: '官方实时标题' }, top: [] }, known), '官方实时标题');
+  assert.equal(scope.tauConversationTitle(id, { titles: {}, top: [] }, known), '缓存记忆标题');
+
+  // tauOpenConversation prefers native sidebar link click (no reload), then SPA pushState+popstate.
+  let clicked = false;
+  let assigned = false;
+  const linkScope = {
+    location: { pathname: '/', search: '', hash: '', assign() { assigned = true; } },
+    document: {
+      querySelectorAll: () => [{ isConnected: true, getAttribute: () => '/c/' + id, click() { clicked = true; } }],
+      querySelector: () => null,
+    },
+  };
+  vm.runInNewContext(await readFile(`${SKIN_DIR}/addons.js`, 'utf8'), linkScope);
+  assert.equal(linkScope.tauOpenConversation(id), 'link');
+  assert.equal(clicked, true);
+  assert.equal(assigned, false);
+
+  let pushed = '';
+  let popped = 0;
+  const spaScope = {
+    location: { pathname: '/', search: '', hash: '', assign() { assigned = true; } },
+    history: { pushState(_s, _t, u) { pushed = u; } },
+    PopStateEvent: class { constructor(type) { this.type = type; } },
+    window: { dispatchEvent() { popped++; } },
+    document: { querySelectorAll: () => [], querySelector: () => null },
+    setTimeout: () => 0,
+  };
+  vm.runInNewContext(await readFile(`${SKIN_DIR}/addons.js`, 'utf8'), spaScope);
+  assert.equal(spaScope.tauOpenConversation(id), 'spa');
+  assert.equal(pushed, '/c/' + id);
+  assert.equal(popped, 1);
+  assert.equal(assigned, false);
 });

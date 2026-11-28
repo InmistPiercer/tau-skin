@@ -349,3 +349,22 @@ test('allTime accumulates history beyond the 18-week calendar window and project
   assert.deepEqual(disk.today, { day: localDay(now), input: 30, cache: 70, output: 20 });
   assert.deepEqual(disk.projectCounts, { 'proj-alpha': 2, 'proj-beta': 1 });
 });
+
+test('summarize emits titles for active/recently-ended conversations and flags non-user subagent IDs', () => {
+  const activeId = '00000000-0000-4000-8000-000000000011';
+  const endedId = '00000000-0000-4000-8000-000000000012';
+  const subagentId = '00000000-0000-4000-8000-000000000013';
+  const files = new Map([
+    [subagentId, { rows: new Map([[1, row(1, 10_000, { status: 'RUNNING' })]]) }],
+  ]);
+  const liveStates = new Map([
+    [activeId, { state: 'RUN_STATE_RUNNING', title: '支付网关幂等改造', createdAt: +now - 60_000 }],
+    [endedId, { state: 'RUN_STATE_IDLE', title: '限流中间件重构', createdAt: +now - 120_000 }],
+  ]);
+  liveStates.complete = true;
+  const out = summarize(files, +now, liveStates, [endedId]);
+  assert.equal(out.titles[activeId], '支付网关幂等改造');
+  assert.equal(out.titles[endedId], '限流中间件重构');
+  assert.ok(out.hiddenIds.includes(subagentId), 'subagent absent from complete liveStates is flagged hidden');
+  assert.ok(!out.hiddenIds.includes(endedId));
+});

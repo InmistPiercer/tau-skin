@@ -795,15 +795,77 @@ const tauCompact = new Intl.NumberFormat('en', { notation: 'compact', maximumFra
 const tauTokens = row => (row?.input || 0) + (row?.cache || 0) + (row?.output || 0);
 const TAU_DIGIT_CODES = { '0':'lime', '1':'orange', '2':'cyan', '3':'red', '4':'lime', '5':'mint', '6':'magenta', '7':'orange', '8':'magenta', '9':'lime' };
 
-function tauOpenConversation(id) {
-  if (!tauIdPattern.test(id) || location.pathname === '/c/' + id) return;
-  // Same guard as the HUD: never drop a draft silently.
-  if (window.confirm('打开此会话？请先确认当前输入框中的草稿和附件已经处理。')) location.assign('/c/' + id);
+function tauHasUnsentDraft() {
+  if (typeof document === 'undefined') return false;
+  for (const el of document.querySelectorAll('.surface-composer-card textarea, .surface-composer-card [contenteditable="true"]')) {
+    if (!el.getClientRects?.().length) continue;
+    const text = ('value' in el ? el.value : el.textContent) || '';
+    if (text.trim()) return true;
+  }
+  return false;
 }
-function tauConversationTitle(id, data) {
+function tauOpenConversation(id) {
+  if (!tauIdPattern.test(id) || location.pathname === '/c/' + id) return false;
+  const targetPath = '/c/' + id;
+  // 1. Prefer clicking the host's native React Router sidebar link (instant SPA switch, zero reload).
+  const link = typeof document !== 'undefined'
+    ? [...document.querySelectorAll('a[href^="/c/' + id + '"]')].find(a => tauRowConversationId(a.getAttribute('href')) === id && a.isConnected !== false)
+    : null;
+  if (link) {
+    link.click();
+    return 'link';
+  }
+  // 2. If the row is collapsed or unmounted, trigger client-side SPA history navigation without reloading.
+  const prevPaneId = typeof document !== 'undefined'
+    ? document.querySelector('[data-testid="conversation-view"]')?.dataset?.quotablePaneCascadeId || null
+    : null;
+  const wasHome = typeof document !== 'undefined'
+    ? Boolean(document.querySelector('[data-testid="home-greeting"]')?.getClientRects?.().length)
+    : false;
+  const prevUrl = location.pathname + location.search + location.hash;
+  try {
+    history.pushState(null, '', targetPath);
+    window.dispatchEvent(new PopStateEvent('popstate', { state: null }));
+  } catch {
+    if (!tauHasUnsentDraft() || window.confirm('打开此会话？请先确认当前输入框中的草稿和附件已经处理。')) {
+      location.assign(targetPath);
+    }
+    return 'assign';
+  }
+  // 3. Only fall back to hard navigation if the SPA router did not switch views within 320ms.
+  setTimeout(() => {
+    if (location.pathname !== targetPath) return;
+    const curPaneId = document.querySelector('[data-testid="conversation-view"]')?.dataset?.quotablePaneCascadeId || null;
+    const stillHome = Boolean(document.querySelector('[data-testid="home-greeting"]')?.getClientRects?.().length);
+    const unchanged = curPaneId === id ? false : (prevPaneId ? curPaneId === prevPaneId : (wasHome && stillHome));
+    if (!unchanged) return;
+    if (tauHasUnsentDraft() && !window.confirm('当前页面未能直接切换，是否刷新并打开此会话？请确认草稿已处理。')) {
+      try { history.replaceState(null, '', prevUrl); } catch {}
+      return;
+    }
+    location.assign(targetPath);
+  }, 320);
+  return 'spa';
+}
+function tauLinkTitleText(link) {
+  if (!link) return '';
+  if (typeof link.cloneNode === 'function') {
+    const copy = link.cloneNode(true);
+    copy.querySelectorAll?.('time, .tabular-nums, .agy-row-actions, [data-testid="attention-dot"], [data-testid="status-loading-spinner"], [data-testid="status-unread-dot"]').forEach(el => el.remove());
+    const clean = (copy.textContent || '').trim();
+    if (clean) return clean;
+  }
+  return (link.textContent || '').trim().replace(/\s*\d+\s*[mhd]$/i, '');
+}
+function tauConversationTitle(id, data, knownTitles = null) {
+  const fromTitles = data?.titles?.[id];
   const fromTop = data?.top?.find(row => row.id === id)?.title;
-  const link = [...document.querySelectorAll('a[href^="/c/' + id + '"]')].find(a => tauRowConversationId(a.getAttribute('href')) === id);
-  return fromTop || link?.textContent?.trim().replace(/\s*\d+[mhd]$/, '') || '会话 ' + id.slice(0, 8);
+  const fromKnown = knownTitles?.get(id);
+  const link = typeof document !== 'undefined'
+    ? [...document.querySelectorAll('a[href^="/c/' + id + '"]')].find(a => tauRowConversationId(a.getAttribute('href')) === id)
+    : null;
+  const fromDom = tauLinkTitleText(link);
+  return fromTitles || fromTop || fromDom || fromKnown || '会话 ' + id.slice(0, 8);
 }
 
 function tauLocalDayKey(now = new Date()) {
@@ -1167,6 +1229,22 @@ function mountTauToasts() {
   let seen = new Set();
   const lowQuota = new Set();
   const ending = new Set();
+  const knownTitles = new Map();
+  const rememberTitle = (id, title) => {
+    if (!id || !title || /^会话 [0-9a-f]{8}$/i.test(title)) return;
+    knownTitles.delete(id);
+    knownTitles.set(id, title);
+    while (knownTitles.size > 100) knownTitles.delete(knownTitles.keys().next().value);
+  };
+  const harvestTitles = data => {
+    for (const [id, title] of Object.entries(data?.titles || {})) rememberTitle(id, title);
+    for (const row of data?.top || []) rememberTitle(row?.id, row?.title);
+    for (const id of [...Object.keys(data?.states || {}), ...ending]) {
+      const link = [...document.querySelectorAll('a[href^="/c/' + id + '"]')].find(a => tauRowConversationId(a.getAttribute('href')) === id);
+      const fromDom = tauLinkTitleText(link);
+      if (fromDom) rememberTitle(id, fromDom);
+    }
+  };
   const current = () => location.pathname.match(/^\/c\/([^/]+)\/?$/)?.[1];
   function clear() {
     expiry.forEach(id => clearTimeout(id));
@@ -1218,6 +1296,7 @@ function mountTauToasts() {
   }
   function update(data) {
     if (!data) return;
+    harvestTitles(data);
     if (document.documentElement.dataset.tauSkin !== 'on') {
       ending.clear();
       seen = new Set((data.alerts || []).map(alert => alert.kind + ':' + alert.id));
@@ -1225,11 +1304,12 @@ function mountTauToasts() {
       return;
     }
     const here = current();
+    const hidden = new Set(data.hiddenIds || []);
     const keys = new Set((data.alerts || []).map(alert => alert.kind + ':' + alert.id));
     if (previous) {
       for (const alert of data.alerts || []) {
-        if (seen.has(alert.kind + ':' + alert.id) || alert.id === here) continue;
-        const title = tauConversationTitle(alert.id, data);
+        if (seen.has(alert.kind + ':' + alert.id) || alert.id === here || hidden.has(alert.id)) continue;
+        const title = tauConversationTitle(alert.id, data, knownTitles);
         if (alert.kind === 'approval') show('approval', 'Action // 待确认', title, alert.id);
         else if (alert.kind === 'stalled') show('stalled', 'Stall // 无响应', title + ' · ' + Math.floor(alert.seconds / 60) + ' 分钟无输出', alert.id);
       }
@@ -1237,10 +1317,10 @@ function mountTauToasts() {
       for (const id of [...ending]) {
         if (data.states?.[id]) { ending.delete(id); continue; }
         ending.delete(id);
-        if (id !== here) show('done', 'Done // 回合结束', tauConversationTitle(id, data), id);
+        if (id !== here && !hidden.has(id)) show('done', 'Done // 回合结束', tauConversationTitle(id, data, knownTitles), id);
       }
       for (const [id, state] of Object.entries(previous.states || {})) {
-        if (!data.states?.[id] && ['working', 'stalled'].includes(state)) ending.add(id);
+        if (!data.states?.[id] && ['working', 'stalled'].includes(state) && !hidden.has(id)) ending.add(id);
       }
     }
     for (const group of data.quota?.groups || []) {
