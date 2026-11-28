@@ -1,0 +1,94 @@
+{
+  "$comment": "Semantic hooks -> CSS selectors in the Antigravity renderer. Fill these after running `node tools/inspect.mjs`. Empty lists are skipped; status words are matched case-insensitively.",
+  "hooks": {
+    "primary-action": [],
+    "swarm-card": [
+      "[data-testid=\"swarm-members\"] .o2-mrow"
+    ],
+    "status-label": [
+      "[data-testid=\"swarm-members\"] .o2-mrow .o2-mstat"
+    ],
+    "sector-number": [
+      "[data-testid=\"swarm-members\"] .o2-mrow .o2-mts"
+    ]
+  },
+  "statusWords": {
+    "working": [
+      "working",
+      "running",
+      "运行中",
+      "工作中"
+    ],
+    "waiting": [
+      "waiting",
+      "action required",
+      "等待",
+      "需要操作",
+      "needs you"
+    ],
+    "done": [
+      "done",
+      "completed",
+      "finished",
+      "已完成"
+    ],
+    "stopped": [
+      "stopped",
+      "idle",
+      "已停止",
+      "standing by",
+      "parked"
+    ],
+    "killed": [
+      "killed",
+      "error",
+      "failed",
+      "已终止",
+      "retired"
+    ]
+  },
+  "swarmStates": {
+    "retired": "killed",
+    "needs_you": "approval",
+    "quota_paused": "paused",
+    "done": "done",
+    "working": "working",
+    "waiting_on": "waiting",
+    "parked": "waiting"
+  },
+  "swarm": {
+    "header": "[data-testid=\"swarm-board\"] .header-row",
+    "member-row": "[data-testid=\"swarm-members\"] .o2-mrow",
+    "member-status": ".o2-mstat",
+    "member-name": ".o2-mauth",
+    "group-title": ".o2-msec,.o2-mret",
+    "post": "[data-testid=\"swarm-feed\"] article.msg",
+    "post-meta": ".msg-head time,.msg-head .msg-seq",
+    "new-divider": "[data-testid=\"swarm-feed\"] .divider",
+    "graph-node": "#graph g.node",
+    "replay": "#tab-graph .player-row",
+    "overview": "#tab-overview .ov-plain .o2",
+    "summary": ".o2-prog",
+    "threads": ".o2-threads",
+    "team": ".o2-team",
+    "overview-member": ".o2-lead,.o2-mrow,.o2-wcard"
+  },
+  "host": {
+    "swarm-tab": "button[data-tab-id=\"sidecar__swarm/swarm_board__/\"]",
+    "swarm-link": "[data-testid=\"conversation-view\"] button[data-quotable-inline][title=\"Swarm\"]",
+    "row": "[data-testid=\"conversation-row-sidebar\"]",
+    "row-link": ":scope > a[href^=\"/c/\"]",
+    "voice": "[data-testid=\"voice-start-button\"]",
+    "cancel": "[data-testid=\"input-cancel-button\"]",
+    "attention": "[data-testid=\"attention-dot\"]",
+    "worked": "[data-testid=\"worked-for-collapsible\"]",
+    "files": "[data-testid^=\"changed-files-card\"]",
+    "artifact": "[data-testid^=\"artifact-card\"], [data-testid=\"artifact-row\"]",
+    "turn": "[data-testid=\"conversation-navigator-turn\"]",
+    "section": "[data-testid=\"section-header\"]",
+    "overview-label": "[data-testid=\"overview-panel-host\"] .agy-hover-label",
+    "overview-artifact": "[data-testid=\"artifact-row\"] > svg",
+    "overview-row": "[data-testid^=\"overview-panel-row-\"]",
+    "copy-code": "pre button[aria-label=\"Copy code\"]"
+  }
+}

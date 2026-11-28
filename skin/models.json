@@ -1,0 +1,12 @@
+{
+  "source": "https://antigravity.google/docs/models#gemini-4-neon",
+  "models": {
+    "gemini-4-neon": 512000
+  },
+  "estimates": [
+    { "pattern": "^gemini-", "capacity": 1000000 },
+    { "pattern": "^claude-(opus|sonnet)-", "capacity": 1000000 },
+    { "pattern": "^claude-", "capacity": 200000 },
+    { "pattern": "^(gpt-|o[134]-)", "capacity": 200000 }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "display_name": "Tau Skin Injector",
+  "description": "Injects the tau-skin stylesheet into the Antigravity App over loopback CDP. Needs the App started with --remote-debugging-port.",
+  "command": "/bin/sh",
+  "args": ["run.sh"],
+  "restart_policy": "always"
+}

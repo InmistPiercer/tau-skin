@@ -1,0 +1,61 @@
+#!/bin/sh
+set -eu
+unset ELECTRON_RUN_AS_NODE
+app="${TAU_SKIN_APP:-/Applications/Antigravity.app}"
+profile="${TAU_SKIN_PROFILE:-$HOME/Library/Application Support/Antigravity}"
+title='Antigravity (Tau)'
+
+notice() {
+  /usr/bin/osascript - "$title" "$1" <<'APPLESCRIPT' >/dev/null
+on run argv
+  display dialog (item 2 of argv) buttons {"OK"} default button 1 with title (item 1 of argv)
+end run
+APPLESCRIPT
+}
+
+if [ ! -x "$app/Contents/MacOS/Antigravity" ]; then
+  if [ -z "${TAU_SKIN_APP:-}" ] && [ -x "$HOME/Applications/Antigravity.app/Contents/MacOS/Antigravity" ]; then
+    app="$HOME/Applications/Antigravity.app"
+  else
+    notice '找不到 Antigravity.app。'
+    exit 1
+  fi
+fi
+
+running() {
+  /bin/ps -ww -axo uid=,args= | /usr/bin/awk -v uid="$(/usr/bin/id -u)" -v exe="$app/Contents/MacOS/Antigravity" '
+    $1 == uid && index(substr($0, index($0, $2)), exe) == 1 && $0 !~ /[[:space:]]--type=/ { found = 1; exit }
+    END { exit !found }'
+}
+
+debugging() {
+  [ -f "$profile/DevToolsActivePort" ] && [ ! -L "$profile/DevToolsActivePort" ] || return 1
+  port="$(/usr/bin/head -n 1 "$profile/DevToolsActivePort" | /usr/bin/tr -d '\r')"
+  case "$port" in ''|*[!0-9]*) return 1 ;; esac
+  [ "${#port}" -le 5 ] && [ "$port" -ge 1 ] && [ "$port" -le 65535 ] || return 1
+  /usr/bin/curl --noproxy '*' --silent --fail --max-time 1 "http://127.0.0.1:$port/json/version" |
+    /usr/bin/grep -q '"webSocketDebuggerUrl"'
+}
+
+if running; then
+  if debugging; then exec /usr/bin/open -a "$app" "$@"; fi
+  /usr/bin/osascript <<'APPLESCRIPT' >/dev/null 2>&1 || exit 0
+display dialog "Antigravity 已在运行。保存当前工作后，可以退出并用 Tau 模式重新打开。" buttons {"取消", "退出并重启"} default button "退出并重启" cancel button "取消" with title "Antigravity (Tau)"
+APPLESCRIPT
+  /usr/bin/osascript - "$app" <<'APPLESCRIPT' >/dev/null 2>&1 || true
+on run argv
+  tell application (item 1 of argv) to quit
+end run
+APPLESCRIPT
+  tries=0
+  while running && [ "$tries" -lt 40 ]; do
+    /bin/sleep 0.25
+    tries=$((tries + 1))
+  done
+  if running; then
+    notice 'Antigravity 尚未退出。请先从 App 菜单退出，再重新打开 Tau。'
+    exit 1
+  fi
+fi
+
+exec /usr/bin/open -a "$app" --args --remote-debugging-port=0 --remote-debugging-address=127.0.0.1 "$@"

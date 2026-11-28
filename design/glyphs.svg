@@ -1,0 +1,285 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- tau-skin MK.III.5 glyph sprite · Heavy Chamfered 48-grid UI Icons + Vector Swarm Totems + 72x96 Display Numerals.
+       All UI icons use currentColor with fill-rule="evenodd" cutouts; numerals use CSS custom properties tau-num-body / tau-num-mod / tau-num-mod2. -->
+
+  <!-- ===== Totems (member identity marks, sharp vector geometry, auto-assigned by name hash) ===== -->
+  <symbol id="totem-pixel" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M8 2.2 L13.8 8 L8 13.8 L2.2 8 Z M8 4.4 L4.4 8 L8 11.6 L11.6 8 Z"/>
+    <path fill="currentColor" d="M7.2 0.5 H8.8 V3.4 H7.2 Z M7.2 12.6 H8.8 V15.5 H7.2 Z M0.5 7.2 H3.4 V8.8 H0.5 Z M12.6 7.2 H15.5 V8.8 H12.6 Z M6.8 6.8 H9.2 V9.2 H6.8 Z"/>
+  </symbol>
+  <symbol id="totem-registration" viewBox="0 0 16 16">
+    <circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <circle cx="8" cy="8" r="3.1" fill="none" stroke="currentColor" stroke-width="1" opacity=".65"/>
+    <path d="M8 8 L12.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+    <circle cx="8" cy="8" r="1.2" fill="currentColor"/>
+    <rect x="10.2" y="9.8" width="1.8" height="1.8" fill="currentColor"/>
+    <rect x="4.1" y="4.2" width="1.5" height="1.5" fill="currentColor"/>
+  </symbol>
+  <symbol id="totem-datatag" viewBox="0 0 16 16">
+    <path d="M8 1.4 L14 4.8 V11.2 L8 14.6 L2 11.2 V4.8 Z M2 4.8 L8 8.2 L14 4.8 M8 8.2 V14.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="miter"/>
+    <path d="M8 3.3 L11.4 5.2 L8 7.1 L4.6 5.2 Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="totem-caution" viewBox="0 0 16 16">
+    <path d="M1.5 5.5 V1.5 H5.5 M10.5 1.5 H14.5 V5.5 M14.5 10.5 V14.5 H10.5 M5.5 14.5 H1.5 V10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/>
+    <path fill="currentColor" fill-rule="evenodd" d="M8 4.4 L11.2 6.2 V9.8 L8 11.6 L4.8 9.8 V6.2 Z M7.1 7.1 H8.9 V8.9 H7.1 Z"/>
+  </symbol>
+
+  <!-- ===== Member states (Swarm: working / waiting / approval / stalled / killed / done / paused) ===== -->
+  <symbol id="st-working" viewBox="0 0 16 16">
+    <path fill="currentColor" d="M2 9 H5 V14 H2 Z M6.5 6 H9.5 V14 H6.5 Z M11 2 H14 V14 H11 Z"/>
+  </symbol>
+  <symbol id="st-waiting" viewBox="0 0 16 16">
+    <path fill="currentColor" d="M2.5 2 H13.5 V4.2 H2.5 Z M2.5 11.8 H13.5 V14 H2.5 Z M4.5 5.2 H11.5 L8.8 8 L11.5 10.8 H4.5 L7.2 8 Z"/>
+  </symbol>
+  <symbol id="st-approval" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M3.5 1.5 H14.5 V12.5 L12.5 14.5 H1.5 V3.5 Z M7 4 H9 V9.2 H7 Z M7 10.6 H9 V12.4 H7 Z"/>
+  </symbol>
+  <symbol id="st-stalled" viewBox="0 0 16 16">
+    <rect x="1.5" y="1.5" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path fill="currentColor" d="M2 8.2 L8.2 2 H10.6 L2 10.6 Z M2 13.4 L13.4 2 H14 V3.8 L3.8 14 H2 Z M6.2 14 L14 6.2 V8.6 L8.6 14 Z"/>
+  </symbol>
+  <symbol id="st-killed" viewBox="0 0 16 16">
+    <path fill="currentColor" d="M2.4 4 L4 2.4 L8 6.4 L12 2.4 L13.6 4 L9.6 8 L13.6 12 L12 13.6 L8 9.6 L4 13.6 L2.4 12 L6.4 8 Z"/>
+  </symbol>
+  <symbol id="st-done" viewBox="0 0 16 16">
+    <path fill="currentColor" d="M3.5 1.5 H11 V3.5 H3.5 V12.5 H12.5 V8.8 H14.5 V14.5 H1.5 V3.5 Z"/>
+    <path fill="currentColor" d="M5 7.8 L6.4 6.4 L8.4 8.4 L13.4 2.8 L14.8 4.2 L8.4 11.2 Z"/>
+  </symbol>
+  <symbol id="st-paused" viewBox="0 0 16 16">
+    <path fill="currentColor" d="M3 2 H7 V12.5 L5.5 14 H3 Z M9 2 H13 V14 H10.5 L9 12.5 Z"/>
+  </symbol>
+
+  <!-- ===== Roles ===== -->
+  <symbol id="role-coordinator" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M5.4 2.8 H10.6 L13.2 5.4 V10.6 L10.6 13.2 H5.4 L2.8 10.6 V5.4 Z M6.1 4.4 L4.4 6.1 V9.9 L6.1 11.6 H9.9 L11.6 9.9 V6.1 L9.9 4.4 Z"/>
+    <path fill="currentColor" d="M7.2 0.5 H8.8 V3.6 H7.2 Z M7.2 12.4 H8.8 V15.5 H7.2 Z M0.5 7.2 H3.6 V8.8 H0.5 Z M12.4 7.2 H15.5 V8.8 H12.4 Z M8 5.4 L10.6 8 L8 10.6 L5.4 8 Z"/>
+  </symbol>
+  <symbol id="role-verifier" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M8 1 L14.2 3.4 V9.2 L8 15 L1.8 9.2 V3.4 Z M4.8 7.8 L6 6.6 L7.3 7.9 L10.5 4.7 L11.7 5.9 L7.3 10.3 Z"/>
+  </symbol>
+  <symbol id="role-monitor" viewBox="0 0 16 16">
+    <path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="miter" d="M1.2 8 L4.4 2.8 H11.6 L14.8 8 L11.6 13.2 H4.4 Z"/>
+    <circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <rect x="6.8" y="6.8" width="2.4" height="2.4" fill="currentColor"/>
+  </symbol>
+
+  <!-- ===== Decorations & HUD Primitives (Graphic Realism Kit) ===== -->
+  <symbol id="deco-barcode" viewBox="0 0 64 12" shape-rendering="crispEdges">
+    <path fill="currentColor" d="M0 0h2v12H0zM3 0h1v12H3zM6 0h3v12H6zM10 0h1v12h-1zM13 0h2v12h-2zM17 0h1v12h-1zM19 0h3v12h-3zM24 0h1v12h-1zM26 0h2v12h-2zM30 0h1v12h-1zM33 0h3v12h-3zM37 0h1v12h-1zM40 0h2v12h-2zM44 0h1v12h-1zM46 0h3v12h-3zM51 0h1v12h-1zM53 0h2v12h-2zM57 0h1v12h-1zM60 0h3v12h-3z"/>
+  </symbol>
+  <symbol id="deco-reticle" viewBox="0 0 16 16" shape-rendering="crispEdges">
+    <path fill="currentColor" d="M0 0h6v2H2v4H0zM10 0h6v6h-2V2h-4zM0 10h2v4h4v2H0zM14 10h2v6h-6v-2h4z"/>
+  </symbol>
+  <symbol id="deco-arrow" viewBox="0 0 16 16" shape-rendering="crispEdges">
+    <path fill="currentColor" d="M1 7h9V4l5 4-5 4V9H1z"/>
+  </symbol>
+  <symbol id="deco-led" viewBox="0 0 8 8" shape-rendering="crispEdges">
+    <rect width="8" height="8" fill="currentColor"/>
+  </symbol>
+  <symbol id="hud-reg" viewBox="0 0 48 48">
+    <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter">
+      <circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="6"/><path d="M24 2 V46 M2 24 H46"/>
+    </g>
+  </symbol>
+  <symbol id="hud-reticle" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square">
+      <path d="M10 3 A9 9 0 0 0 4.5 17.5"/><path d="M14 3 A9 9 0 0 1 20.5 9"/><path d="M19.5 16 A9 9 0 0 1 10 21"/>
+    </g>
+    <circle cx="12" cy="12" r="2.4" fill="currentColor"/>
+  </symbol>
+  <symbol id="hud-barcode" viewBox="0 0 160 32">
+    <g fill="currentColor">
+      <rect x="0" y="0" width="1" height="32"/><rect x="4" y="0" width="2" height="32"/><rect x="8" y="0" width="3" height="32"/><rect x="12" y="0" width="2" height="32"/><rect x="15" y="0" width="1" height="32"/><rect x="18" y="0" width="1" height="32"/><rect x="21" y="0" width="2" height="32"/><rect x="26" y="0" width="2" height="32"/><rect x="29" y="0" width="1" height="32"/><rect x="33" y="0" width="2" height="32"/><rect x="37" y="0" width="1" height="32"/><rect x="41" y="0" width="3" height="32"/><rect x="46" y="0" width="4" height="32"/><rect x="53" y="0" width="2" height="32"/><rect x="58" y="0" width="1" height="32"/><rect x="61" y="0" width="1" height="32"/><rect x="64" y="0" width="1" height="32"/><rect x="67" y="0" width="4" height="32"/><rect x="73" y="0" width="1" height="32"/><rect x="77" y="0" width="3" height="32"/><rect x="82" y="0" width="2" height="32"/><rect x="86" y="0" width="1" height="32"/><rect x="89" y="0" width="2" height="32"/><rect x="93" y="0" width="3" height="32"/><rect x="98" y="0" width="1" height="32"/><rect x="100" y="0" width="2" height="32"/><rect x="105" y="0" width="2" height="32"/><rect x="110" y="0" width="2" height="32"/><rect x="113" y="0" width="2" height="32"/><rect x="118" y="0" width="1" height="32"/><rect x="121" y="0" width="1" height="32"/><rect x="124" y="0" width="2" height="32"/><rect x="128" y="0" width="1" height="32"/><rect x="131" y="0" width="3" height="32"/><rect x="135" y="0" width="1" height="32"/><rect x="137" y="0" width="3" height="32"/><rect x="142" y="0" width="3" height="32"/><rect x="146" y="0" width="2" height="32"/><rect x="149" y="0" width="1" height="32"/><rect x="152" y="0" width="3" height="32"/><rect x="158" y="0" width="1" height="32"/>
+    </g>
+  </symbol>
+  <symbol id="hud-ruler" viewBox="0 0 322 30">
+    <g fill="currentColor">
+      <rect x="0" y="0" width="1.5" height="18"/><rect x="8" y="0" width="1.5" height="6"/><rect x="16" y="0" width="1.5" height="6"/><rect x="24" y="0" width="1.5" height="6"/><rect x="32" y="0" width="1.5" height="6"/><rect x="40" y="0" width="1.5" height="11"/><rect x="48" y="0" width="1.5" height="6"/><rect x="56" y="0" width="1.5" height="6"/><rect x="64" y="0" width="1.5" height="6"/><rect x="72" y="0" width="1.5" height="6"/><rect x="80" y="0" width="1.5" height="18"/><rect x="88" y="0" width="1.5" height="6"/><rect x="96" y="0" width="1.5" height="6"/><rect x="104" y="0" width="1.5" height="6"/><rect x="112" y="0" width="1.5" height="6"/><rect x="120" y="0" width="1.5" height="11"/><rect x="128" y="0" width="1.5" height="6"/><rect x="136" y="0" width="1.5" height="6"/><rect x="144" y="0" width="1.5" height="6"/><rect x="152" y="0" width="1.5" height="6"/><rect x="160" y="0" width="1.5" height="18"/><rect x="168" y="0" width="1.5" height="6"/><rect x="176" y="0" width="1.5" height="6"/><rect x="184" y="0" width="1.5" height="6"/><rect x="192" y="0" width="1.5" height="6"/><rect x="200" y="0" width="1.5" height="11"/><rect x="208" y="0" width="1.5" height="6"/><rect x="216" y="0" width="1.5" height="6"/><rect x="224" y="0" width="1.5" height="6"/><rect x="232" y="0" width="1.5" height="6"/><rect x="240" y="0" width="1.5" height="18"/><rect x="248" y="0" width="1.5" height="6"/><rect x="256" y="0" width="1.5" height="6"/><rect x="264" y="0" width="1.5" height="6"/><rect x="272" y="0" width="1.5" height="6"/><rect x="280" y="0" width="1.5" height="11"/><rect x="288" y="0" width="1.5" height="6"/><rect x="296" y="0" width="1.5" height="6"/><rect x="304" y="0" width="1.5" height="6"/><rect x="312" y="0" width="1.5" height="6"/><rect x="320" y="0" width="1.5" height="18"/><rect x="0" y="27" width="321.5" height="1.5"/>
+    </g>
+  </symbol>
+  <symbol id="hud-divider-node" viewBox="0 0 16 16">
+    <path fill="currentColor" d="M8 2 L14 8 L8 14 L2 8 Z"/>
+  </symbol>
+  <symbol id="tile-hazard" viewBox="0 0 10 10">
+    <path d="M-1 11L11 -1M-6 6L6 -6M4 16L16 4" stroke="currentColor" stroke-width="3.5"/>
+  </symbol>
+  <symbol id="tile-bayer4" viewBox="0 0 4 4" shape-rendering="crispEdges">
+    <path fill="currentColor" d="M0 0h1v1H0zM2 2h1v1H2zM2 0h1v1H2zM0 2h1v1H0z"/>
+  </symbol>
+
+  <!-- ===== Graphic Realism MK.III.6 · 37 Heavy Chamfered 48x48 UI Icons (currentColor, fill-rule="evenodd") ===== -->
+  <symbol id="ic-new" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M10 6 H44 V28 L38 34 H21 L12 43 V34 H4 V12 Z M21 11 H27 V17 H33 V23 H27 V29 H21 V23 H15 V17 H21 Z"/>
+  </symbol>
+  <symbol id="ic-automations" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M11 4 H18 V10 H30 V4 H37 V10 H43 V18 H5 V10 H11 Z M5 22 H43 V27 H27 V43 H5 Z M11 28 H21 V33 H11 Z M32 32 H43 V39 L39 43 H32 Z"/>
+  </symbol>
+  <symbol id="ic-customize" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M13 4 H20 V13 H28 V4 H35 V13 H42 V27 L34 35 H28 V44 H20 V35 H14 L6 27 V13 H13 Z M15 21 H33 V26 H15 Z"/>
+  </symbol>
+  <symbol id="ic-filter" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 7 H44 L39 15 H4 Z M10 20 H38 L33 28 H10 Z M16 33 H32 L27 41 H16 Z"/>
+  </symbol>
+  <!-- MK.II Dossier Tag Marks (replaces generic folder): right hollow tag (collapsed) / down solid punched tag (expanded) / tag+ (new project) -->
+  <symbol id="ic-folder" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 11 H29 L44 24 L29 37 H4 Z M10 17 V31 H26.8 L34.8 24 L26.8 17 Z"/>
+  </symbol>
+  <symbol id="ic-folder-open" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M11 4 H37 V29 L24 44 L11 29 Z M19 11 H29 V19 H19 Z"/>
+  </symbol>
+  <symbol id="ic-folder-add" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 8 H31 L44 24 L31 40 H4 Z M16 15 H22 V21 H28 V27 H22 V33 H16 V27 H10 V21 H16 Z"/>
+  </symbol>
+  <symbol id="ic-settings" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M38.3 20.2 L44.3 20.6 L44.3 27.4 L38.3 27.8 L36.8 31.4 L40.8 36 L36 40.8 L31.4 36.8 L27.8 38.3 L27.4 44.3 L20.6 44.3 L20.2 38.3 L16.6 36.8 L12 40.8 L7.2 36 L11.2 31.4 L9.7 27.8 L3.7 27.4 L3.7 20.6 L9.7 20.2 L11.2 16.6 L7.2 12 L12 7.2 L16.6 11.2 L20.2 9.7 L20.6 3.7 L27.4 3.7 L27.8 9.7 L31.4 11.2 L36 7.2 L40.8 12 L36.8 16.6 Z M20 16 H28 L32 20 V28 L28 32 H20 L16 28 V20 Z"/>
+  </symbol>
+  <symbol id="ic-copy" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M9 4 H33 V10 H10 V33 H4 V9 Z M15 15 H43 V38 L38 43 H15 Z M21 23 H37 V28 H21 Z"/>
+  </symbol>
+  <symbol id="ic-like" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M5 21 H13.5 V42 H9 L5 38 Z M18 21 L25 6 H31 L33 9 V19 H43 V33 L36 42 H18 Z"/>
+  </symbol>
+  <symbol id="ic-dislike" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M5 10 L9 6 H13.5 V27 H5 Z M18 6 H36 L43 15 V29 H33 V39 L31 42 H25 L18 27 Z"/>
+  </symbol>
+  <symbol id="ic-plus" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 13 V4 H13 V8 H8 V13 Z M35 4 H44 V13 H40 V8 H35 Z M44 35 V44 H35 V40 H40 V35 Z M13 44 H4 V35 H8 V40 H13 Z M20 12 H28 V20 H36 V28 H28 V36 H20 V28 H12 V20 H20 Z"/>
+  </symbol>
+  <symbol id="ic-mic" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M21 4 H27 L30 7 V23 L27 26 H21 L18 23 V7 Z M8 18 H13 V27 L17 31 H31 L35 27 V18 H40 V29 L34 35 H27 V39 H34 V44 H14 V39 H21 V35 H14 L8 29 Z"/>
+  </symbol>
+  <symbol id="ic-lock" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M14 20 V11 L19 6 H29 L34 11 V20 H40 V37 L35 42 H8 V20 Z M19 20 H29 V13 L27 11 H21 L19 13 Z M21 26 H27 V36 H21 Z"/>
+  </symbol>
+  <symbol id="ic-perm-auto" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M28 4 L8 27 H22 L16 44 L40 20 H26 L32 4 Z"/>
+  </symbol>
+  <symbol id="ic-perm-default" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M24 4 L41 10 V27 L24 44 L7 27 V10 Z M21 13 H27 V33 H21 Z"/>
+  </symbol>
+  <symbol id="ic-perm-turbo" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 10 H12 L22 24 L12 38 H4 L14 24 Z M17 10 H25 L35 24 L25 38 H17 L27 24 Z M30 10 H36 L46 24 L36 38 H30 L40 24 Z"/>
+  </symbol>
+  <symbol id="ic-voice" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M3.5 17 H8.5 V31 H3.5 Z M12.5 10 H17.5 V38 H12.5 Z M21.5 5 H26.5 V43 H21.5 Z M30.5 12 H35.5 V36 H30.5 Z M39.5 18 H44.5 V30 H39.5 Z"/>
+  </symbol>
+  <symbol id="ic-more" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 19.5 H13 V28.5 H4 Z M19.5 19.5 H28.5 V28.5 H19.5 Z M35 19.5 H44 V28.5 H35 Z"/>
+  </symbol>
+  <symbol id="ic-panel" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 7 H44 V36 L39 41 H4 Z M9 12 H25 V36 H9 Z M30 16 H39 V20 H30 Z M30 25 H39 V29 H30 Z"/>
+  </symbol>
+  <symbol id="ic-sidebar" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M9 7 H44 V41 H4 V12 Z M23 12 H39 V36 H23 Z M9 16 H18 V20 H9 Z M9 25 H18 V29 H9 Z"/>
+  </symbol>
+  <symbol id="ic-search" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M12 4 H27 L35 12 V27 L33.5 28.5 L44 39 L39 44 L28.5 33.5 L27 35 H12 L4 27 V12 Z M15 11 H24 L28 15 V24 L24 28 H15 L11 24 V15 Z"/>
+  </symbol>
+  <symbol id="ic-back" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M21 8 L5 24 L21 40 H29 L18 29 H42 V19 H18 L29 8 Z"/>
+  </symbol>
+  <symbol id="ic-forward" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M27 8 L43 24 L27 40 H19 L30 29 H6 V19 H30 L19 8 Z"/>
+  </symbol>
+  <symbol id="ic-artifact-code" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M13 11 H19.5 L9.5 24 L19.5 37 H13 L3 24 Z M26 8 H31.5 L22 40 H16.5 Z M28.5 11 H35 L45 24 L35 37 H28.5 L38.5 24 Z"/>
+  </symbol>
+  <symbol id="ic-artifact-doc" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M8 4 H29 L40 15 V44 H8 Z M14 12 H24 V16 H14 Z M14 22 H34 V27 H14 Z M14 32 H28 V37 H14 Z"/>
+  </symbol>
+  <symbol id="ic-pin" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M12 4 H36 V10 H31 V19 L39 26 V32 H27 V41 L24 45 L21 41 V32 H9 V26 L17 19 V10 H12 Z"/>
+  </symbol>
+  <symbol id="ic-archive" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M8 6 H40 L44 10 V16 H4 V10 Z M7 20 H41 V37 L36 42 H7 Z M17 27 H31 V32 H17 Z"/>
+  </symbol>
+  <symbol id="ic-trash" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M17 4 H31 V8 H42 V14 H6 V8 H17 Z M9 18 H39 L36 44 H12 Z M16 24 H21 V38 H16 Z M27 24 H32 V38 H27 Z"/>
+  </symbol>
+  <symbol id="ic-send" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M5 7 L44 24 L5 41 L12 27 H27 V21 H12 Z"/>
+  </symbol>
+  <symbol id="ic-stop" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M12 8 H36 L40 12 V36 L36 40 H12 L8 36 V12 Z"/>
+  </symbol>
+  <symbol id="ic-terminal" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M8 7 H44 V36 L39 41 H4 V12 Z M10 15 H16 L24 24 L16 33 H10 L18 24 Z M25 28 H38 V33 H25 Z"/>
+  </symbol>
+  <symbol id="ic-diff" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M9.5 4 H14.5 V9.5 H20 V14.5 H14.5 V20 H9.5 V14.5 H4 V9.5 H9.5 Z M39 5 L43 9 L9 43 L5 39 Z M28 35 H44 V41 H28 Z"/>
+  </symbol>
+  <symbol id="ic-review" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M10 5 H43 V37 L37 43 H5 V10 Z M13 24 L17 20 L22 25 L32 15 L36 19 L22 33 Z"/>
+  </symbol>
+  <symbol id="ic-plugins" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M9 6 H22 V22 H6 V9 Z M6 26 H22 V42 H9 L6 39 Z M26 26 H42 V39 L39 42 H26 Z M28 4 H41 L44 7 V20 H28 Z"/>
+  </symbol>
+  <symbol id="ic-project-add" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M11 5 H37 L43 11 V37 L37 43 H11 L5 37 V11 Z M21 14 H27 V21 H34 V27 H27 V34 H21 V27 H14 V21 H21 Z"/>
+  </symbol>
+  <symbol id="ic-subagent" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" d="M16 4 H32 L35 7 V16 H26.5 V21 H41.5 V31 H44 V40 L41 43 H34 V31 H36.5 V26 H26.5 V31 H29 V43 H19 V31 H21.5 V26 H11.5 V31 H14 V43 H7 L4 40 V31 H6.5 V21 H21.5 V16 H13 V7 Z"/>
+  </symbol>
+
+  <!-- ===== TAU DISPLAY NUMERALS MK.III (72x96 tabular, 14u chassis, 4u stencil gap) ===== -->
+  <symbol id="num-0" viewBox="0 0 72 96">
+    <path fill="var(--tau-num-body, currentColor)" d="M 34.2 6.05 A 31 28 0 0 0 5 34 V 62 A 31 28 0 0 0 34.2 89.95 V 75.42 A 16.5 13.5 0 0 1 19.5 62 V 34 A 16.5 13.5 0 0 1 34.2 20.58 Z M 37.8 6.05 A 31 28 0 0 1 67 34 V 47.5 H 52.5 V 34 A 16.5 13.5 0 0 0 37.8 20.58 Z"/>
+    <path fill="var(--tau-num-mod, var(--tau-slab, currentColor))" d="M 52.5 51.2 A 14.5 14.5 0 0 1 67 65.7 V 90 H 52 C 43 90 38.2 84.5 37.8 75.42 A 16.5 13.5 0 0 0 52.5 62 Z"/>
+  </symbol>
+  <symbol id="num-1" viewBox="0 0 72 96">
+    <path fill="var(--tau-num-body, currentColor)" d="M 28.5 6 H 49.5 V 17.5 H 43 V 21.5 H 49.5 V 60 H 28.5 V 29 H 10 Z"/>
+    <path fill="var(--tau-num-mod, var(--tau-slab, currentColor))" d="M 7 63.5 H 65 V 72.2 H 41.5 V 72.5 L 54.5 82.8 H 65 V 90 H 48 L 41.5 83.2 V 90 H 30.5 V 83.2 L 24 90 H 7 V 82.8 H 17.5 L 30.5 72.5 V 72.2 H 7 Z"/>
+  </symbol>
+  <symbol id="num-2" viewBox="0 0 72 96">
+    <path fill="var(--tau-num-body, currentColor)" d="M 39.14 6.16 A 30 30 0 0 1 60.87 52.78 L 28 76 H 66 V 90 H 6 V 76.5 L 49.93 42.79 A 15.5 15.5 0 0 0 37.62 20.58 Z"/>
+    <path fill="var(--tau-num-mod, var(--tau-slab, currentColor))" d="M 6 36 A 30 30 0 0 1 32.34 6.22 L 34.11 20.62 A 15.5 15.5 0 0 0 20.5 36 Z"/>
+    <path fill="var(--tau-num-mod2, var(--tau-ink-violet, var(--tau-sig-2, currentColor)))" d="M 23.4 36 A 12.6 12.6 0 0 1 34.46 23.49 L 35.34 30.64 A 5.4 5.4 0 0 0 30.6 36 Z"/>
+  </symbol>
+  <symbol id="num-3" viewBox="0 0 72 96">
+    <path fill="var(--tau-num-body, currentColor)" d="M 8 6 H 44 C 58 6 66 15.5 66 28 C 66 36.5 62 42 56.5 46 C 63 50.5 67 57.5 67 67 C 67 80.5 58 90 43.5 90 H 8 V 76 H 42.5 C 49.5 76 53 72 53 66.5 C 53 62 50.5 58.5 47 57.5 V 54.5 H 54.5 V 41 H 47 V 38.5 C 50.5 37.5 52.5 34 52.5 28.5 C 52.5 23 49 20 42.5 20 H 8 Z"/>
+    <path fill="var(--tau-num-mod, var(--tau-slab, currentColor))" d="M 8 22.5 H 20.5 L 18 28.5 L 8 32.5 Z M 13 44 H 51.5 V 53.5 H 45.5 L 46.5 60.5 L 38 66 V 53.5 H 33 L 34 60.5 L 25.5 66 V 53.5 H 20.5 L 21.5 60.5 L 13 66 Z"/>
+  </symbol>
+  <symbol id="num-4" viewBox="0 0 72 96">
+    <path fill="var(--tau-num-body, currentColor)" fill-rule="evenodd" d="M 34.5 25 V 66 H 6 V 53.5 Z M 21 53.5 H 34.5 V 40 Z M 58 53.5 H 67 V 66 H 58 Z"/>
+    <path fill="var(--tau-num-mod, var(--tau-slab, currentColor))" fill-rule="evenodd" d="M 46.25 6 L 61 20.5 V 25 H 55 V 90 H 37.5 V 25 H 31.5 V 20.5 Z M 46.25 51 L 52.5 60 H 49 V 72.5 H 43.5 V 60 H 40 Z"/>
+  </symbol>
+  <symbol id="num-5" viewBox="0 0 72 96">
+    <path fill="var(--tau-num-body, currentColor)" d="M 17.22 35.47 A 30.5 30.5 0 1 1 36 90 V 75.5 A 16 16 0 1 0 26.15 46.89 Z"/>
+    <path fill="var(--tau-num-mod, var(--tau-slab, currentColor))" d="M 6 6 H 19 V 14.5 H 25.5 V 6 H 43.5 V 14.5 H 50 V 6 H 64 V 18 H 52 V 23 H 41 V 18 H 27.5 V 23 H 18 V 30 H 6 Z M 16.5 28.5 L 26.5 36.5 L 16.5 44.5 L 6.5 36.5 Z M 6 45.5 H 18.5 V 61 H 6 Z"/>
+  </symbol>
+  <symbol id="num-6" viewBox="0 0 72 96">
+    <path fill="var(--tau-num-body, currentColor)" d="M 33.5 6 H 51.5 L 38 47.7 A 14 14 0 1 0 45.37 71.9 L 55.07 82.68 A 28.5 28.5 0 0 1 10.9 48 Z"/>
+    <path fill="var(--tau-num-mod, var(--tau-slab, currentColor))" d="M 43.38 33.97 A 28.5 28.5 0 0 1 64.29 58.03 H 56 V 65.47 H 64.22 A 28.5 28.5 0 0 1 57.83 79.82 L 46.72 70.5 A 14 14 0 0 0 48.79 67.19 H 46 V 56.26 H 48.98 A 14 14 0 0 0 39.62 47.98 Z"/>
+  </symbol>
+  <symbol id="num-7" viewBox="0 0 72 96">
+    <path fill="var(--tau-num-body, currentColor)" d="M 45.5 24 H 65 L 35.5 90 H 16 Z"/>
+    <path fill="var(--tau-num-mod, var(--tau-slab, currentColor))" d="M 7 6 H 65 V 20.5 H 40 L 35.5 36.5 L 25.5 25 V 20.5 H 18.5 V 30.5 H 7 V 14.5 H 27.5 V 11.5 H 7 Z"/>
+  </symbol>
+  <symbol id="num-8" viewBox="0 0 72 96">
+    <path fill="var(--tau-num-body, currentColor)" d="M 9 40.5 V 26.5 A 27 20.5 0 0 1 63 26.5 V 40.5 H 48.5 V 28 A 12.5 9.5 0 0 0 23.5 28 V 40.5 Z M 7 55.5 H 21.5 V 67.5 A 14.5 10.5 0 0 0 50.5 67.5 V 55.5 H 65 V 68.5 A 29 21.5 0 0 1 7 68.5 Z"/>
+    <path fill="var(--tau-num-mod, var(--tau-slab, currentColor))" d="M 8.5 43.6 H 37.5 L 32.3 52.4 H 5.5 V 46.6 Z M 41.3 43.6 H 66.5 V 49.4 L 63.5 52.4 H 36.1 Z"/>
+  </symbol>
+  <symbol id="num-9" viewBox="0 0 72 96">
+    <path fill="var(--tau-num-body, currentColor)" d="M 63.88 27.01 A 29 29 0 0 1 61.58 48.66 L 39.5 90 H 21.5 L 32 63.72 A 29 29 0 0 1 17.75 57.54 L 26.87 46.27 A 14.5 14.5 0 0 0 49.94 31 Z"/>
+    <path fill="var(--tau-num-mod, var(--tau-slab, currentColor))" d="M 14.45 54.4 A 29 29 0 0 1 33.47 6.11 L 34.74 20.56 A 14.5 14.5 0 0 0 25.22 44.7 Z M 38.53 6.11 A 29 29 0 0 1 62.07 22.29 L 49.03 28.64 A 14.5 14.5 0 0 0 37.26 20.56 Z"/>
+    <circle fill="var(--tau-num-mod, var(--tau-slab, currentColor))" cx="36" cy="35" r="7.2"/>
+  </symbol>
+  <symbol id="num-pct" viewBox="0 0 76 96">
+    <path fill="var(--tau-num-body, currentColor)" d="M 52 6 L 66 6 L 24 90 L 10 90 Z"/>
+    <path fill="var(--tau-num-mod, var(--tau-slab, currentColor))" d="M 19.5 6.08 A 15 15 0 0 0 19.5 35.92 L 19.5 28.86 A 8 8 0 0 1 19.5 13.14 Z M 22.5 6.08 A 15 15 0 0 1 22.5 35.92 L 22.5 28.86 A 8 8 0 0 0 22.5 13.14 Z"/>
+    <circle fill="var(--tau-num-mod, var(--tau-slab, currentColor))" cx="21" cy="21" r="3.8"/>
+    <path fill="var(--tau-num-mod, var(--tau-slab, currentColor))" d="M 53.5 60.08 A 15 15 0 0 0 53.5 89.92 L 53.5 82.86 A 8 8 0 0 1 53.5 67.14 Z M 56.5 60.08 A 15 15 0 0 1 56.5 89.92 L 56.5 82.86 A 8 8 0 0 0 56.5 67.14 Z"/>
+    <circle fill="var(--tau-num-mod, var(--tau-slab, currentColor))" cx="55" cy="75" r="3.8"/>
+  </symbol>
+  <symbol id="num-slash" viewBox="0 0 44 96">
+    <path fill="var(--tau-num-mod, var(--tau-slab, currentColor))" d="M 27 6 L 40 6 L 35.75 23 L 22.75 23 Z"/>
+    <path fill="var(--tau-num-body, currentColor)" d="M 21.75 27 L 34.75 27 L 19 90 L 6 90 Z"/>
+  </symbol>
+  <symbol id="num-colon" viewBox="0 0 28 96">
+    <path fill="var(--tau-num-body, currentColor)" d="M 7 25 L 21 25 L 21 35 L 17 39 L 7 39 Z"/>
+    <path fill="var(--tau-num-mod, var(--tau-slab, currentColor))" d="M 11 57 L 21 57 L 21 71 L 7 71 L 7 61 Z"/>
+  </symbol>
+  <symbol id="num-dot" viewBox="0 0 28 96">
+    <path fill="var(--tau-num-mod, var(--tau-slab, currentColor))" d="M 7 76 L 17 76 L 21 80 L 21 90 L 7 90 Z"/>
+  </symbol>
+</svg>

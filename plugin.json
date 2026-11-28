@@ -1,0 +1,9 @@
+{
+  // tau-skin MK.III.6: Graphic Realism industrial skin & telemetry HUD for the Antigravity App, injected over loopback CDP by a managed sidecar.
+  "name": "tau-skin",
+  "displayName": "Tau Skin",
+  "description": "Graphic Realism industrial skin (Acid / Industrial / Polar / CMYK, Light & Dark) and local telemetry HUD for Antigravity, injected over loopback CDP; toggle with Ctrl+Alt+Shift+S.",
+  "version": "0.3.6",
+  "author": "InmistPiercer",
+  "logo": "assets/logo.svg"
+}

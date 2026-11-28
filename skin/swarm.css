@@ -1,0 +1,271 @@
+/* Built-in Swarm Board only. The frame inherits host tokens via Antigravity. */
+html[data-tau-swarm] {
+  color-scheme: var(--tau-sw-mode) !important;
+  --tau-sw-slab-bg: var(--tau-sw-slab, var(--tau-sw-signal));
+  --tau-sw-slab-fg: var(--tau-sw-slab-ink, var(--tau-sw-slabInk, var(--tau-sw-ink)));
+  --tau-sw-warn-bg: var(--tau-sw-warn-slab, var(--tau-sw-warnSlab, var(--tau-sw-warn)));
+  --tau-sw-warn-fg: var(--tau-sw-warn-slab-ink, var(--tau-sw-warnSlabInk, var(--tau-sw-bg)));
+  --sw-bg: var(--tau-sw-bg) !important;
+  --sw-card: var(--tau-sw-card) !important;
+  --sw-secondary: var(--tau-sw-secondary) !important;
+  --sw-muted: var(--tau-sw-surface-muted) !important;
+  --tau-glyph-cut: var(--sw-muted);
+  --sw-fg: var(--tau-sw-text) !important;
+  --sw-fg-2: var(--tau-sw-text) !important;
+  --sw-fg-muted: var(--tau-sw-muted) !important;
+  --sw-fg-faint: var(--tau-sw-muted) !important;
+  --sw-border: var(--tau-sw-border) !important;
+  --sw-card-border: var(--tau-sw-border) !important;
+  --sw-primary: var(--tau-sw-signal) !important;
+  --sw-primary-fg: var(--tau-sw-ink) !important;
+  --sw-error: var(--tau-sw-danger) !important;
+  --sw-success: var(--tau-sw-signal-text) !important;
+  --sw-warning: var(--tau-sw-warn) !important;
+  --sw-field: color-mix(in srgb, var(--tau-sw-text) 6.5%, var(--tau-sw-bg)) !important;
+  --sw-ring: var(--tau-sw-signal) !important;
+  --sw-hover: var(--tau-sw-surface-muted) !important;
+  --r-sm: 1px !important;
+  --r-md: 1px !important;
+  --r-lg: 1px !important;
+}
+html[data-tau-swarm] body {
+  background-color: var(--tau-sw-bg) !important;
+  color: var(--tau-sw-text) !important;
+  color-scheme: var(--tau-sw-mode) !important;
+  font-family: var(--tau-sw-display);
+}
+html[data-tau-swarm] :is(.tab, .o2-msearch, .o2-mret, .msg, .empty-card) { border-radius: 1px; }
+html[data-tau-swarm] .tab[aria-selected="true"] { border-bottom-color: var(--tau-sw-signal); }
+html[data-tau-swarm] .o2-msearch:focus-within { border-color: var(--tau-sw-signal); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-tau-swarm] *, html[data-tau-swarm] *::before, html[data-tau-swarm] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+html[data-tau-swarm][data-tau-motion="calm"] *,
+html[data-tau-swarm][data-tau-motion="calm"] *::before,
+html[data-tau-swarm][data-tau-motion="calm"] *::after {
+  animation: none !important;
+}
+
+html[data-tau-swarm] {
+  --tau-sw-display: "Tau Interface","PingFang SC",system-ui,sans-serif;
+  --sw-mono: "Tau Data","PingFang SC",ui-monospace,monospace !important;
+}
+html[data-tau-swarm] [data-tau-swarm-mark="header"],
+html[data-tau-swarm] .tau-sw-status,
+html[data-tau-swarm] [data-tau-swarm-mark="number"] {
+  padding: 2px 6px;
+  background: var(--tau-sw-text); color: var(--tau-sw-bg);
+  font: 700 10px/1.15 "Tau Label","PingFang SC",monospace;
+  letter-spacing:.04em;
+}
+html[data-tau-swarm] [data-tau-swarm-mark="header"],
+html[data-tau-swarm] .tau-sw-status {
+  clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
+}
+html[data-tau-swarm] .header-row { border-bottom:2px solid var(--tau-sw-signal); }
+html[data-tau-swarm] :is(.o2-mauth,.o2-msec,.o2-mret) { font-family:var(--tau-sw-display); }
+html[data-tau-swarm] .live-dot { border-radius:0; background:var(--tau-sw-slab-fg); animation:none!important; }
+html[data-tau-swarm] .o2-mwho { gap:5px; min-width:0; align-items:center; }
+html[data-tau-swarm] [data-tau-swarm-mark="totem"],
+html[data-tau-swarm] [data-tau-swarm-mark="post-totem"] { display:inline-flex; vertical-align:middle; margin-inline-end:3px; color:var(--tau-sw-signal-text); }
+html[data-tau-swarm] .tau-sw-status { display:inline-flex; align-items:center; gap:3px; white-space:nowrap; border:0; margin-inline-start:auto; }
+html[data-tau-swarm] .tau-sw-status[data-state="working"] { color:var(--tau-sw-slab-fg); background:var(--tau-sw-slab-bg); --tau-glyph-cut:var(--tau-sw-slab-bg); }
+html[data-tau-swarm] .tau-sw-status[data-state="waiting"] { color:var(--tau-sw-muted); background:var(--tau-sw-secondary); animation:none; }
+html[data-tau-swarm] .tau-sw-status:is([data-state="approval"],[data-state="paused"]) { color:var(--tau-sw-warn-fg); background:var(--tau-sw-warn-bg); --tau-glyph-cut:var(--tau-sw-warn-bg); }
+html[data-tau-swarm] .tau-sw-status[data-state="done"] { color:var(--tau-sw-bg); background:var(--tau-sw-link, var(--tau-sw-secondarySignal)); --tau-glyph-cut:var(--tau-sw-link, var(--tau-sw-secondarySignal)); }
+html[data-tau-swarm] .tau-sw-status[data-state="killed"] { color:var(--tau-sw-faint); background:var(--tau-sw-secondary); }
+html[data-tau-swarm] .pane .o2-mrow[data-tau-status] {
+  --ribbon:var(--tau-sw-gray); box-shadow:inset 3px 0 var(--ribbon); background:var(--sw-card); border-radius:0;
+}
+@keyframes tau-sw-run {
+  0%, 100% { background-position: 0 0; }
+  50% { background-position: 100% 0; }
+}
+html[data-tau-swarm] .pane .o2-mrow[data-tau-status="working"] {
+  --ribbon:var(--tau-sw-signal-text);
+  background-image: linear-gradient(90deg, transparent 0%, var(--tau-sw-signal-text) 50%, transparent 100%);
+  background-size: 42% 2px;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  animation: tau-sw-run 1.5s steps(10) infinite;
+}
+html[data-tau-swarm] .pane .o2-mrow:is([data-tau-status="approval"],[data-tau-status="paused"]) { --ribbon:var(--tau-sw-warn); }
+html[data-tau-swarm] .pane .o2-mrow[data-tau-status="done"] { --ribbon:var(--tau-sw-secondarySignal); }
+html[data-tau-swarm] .pane .o2-mrow[data-tau-status="stalled"] {
+  --ribbon:var(--tau-sw-danger);
+  background-image:repeating-linear-gradient(-45deg,var(--tau-sw-danger) 0 3px,transparent 3px 6px);
+  background-size:3px 100%; background-repeat:no-repeat; box-shadow:none;
+}
+html[data-tau-swarm] .pane .o2-mrow[data-tau-status="killed"] { opacity:.84; --ribbon:var(--tau-sw-border); }
+html[data-tau-swarm] .o2-mrow[data-tau-status="killed"] [data-tau-swarm-mark="number"] { text-decoration:line-through; }
+html[data-tau-swarm] [data-testid="swarm-feed"] :is(.msg-author,.divider) { font:700 11px var(--tau-sw-display); }
+html[data-tau-swarm] [data-testid="swarm-feed"] .msg-author { background:var(--tau-sw-text);color:var(--tau-sw-bg);padding:2px 4px; }
+html[data-tau-swarm] [data-testid="swarm-feed"] .msg-author [data-tau-swarm-mark] { color:inherit; }
+html[data-tau-swarm] [data-testid="swarm-feed"] :is(.msg-to,.divider) { color:var(--tau-sw-link); }
+html[data-tau-swarm] [data-testid="swarm-feed"] .divider::after { background:var(--tau-sw-signal); }
+html[data-tau-swarm] [data-testid="swarm-feed"] :is(time,.msg-seq),html[data-tau-swarm] #tab-graph .player-row { font-family:var(--sw-mono); }
+html[data-tau-swarm] [data-tau-broadcast] { box-shadow:inset 3px 0 var(--tau-sw-signal); }
+/* T10 CAD coordinate grid + micro dots on Graph & Hive stage */
+html[data-tau-swarm] :is(#graph,#hive) {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--sw-border) 38%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--sw-border) 38%, transparent) 1px, transparent 1px),
+    radial-gradient(color-mix(in srgb, var(--sw-border) 28%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 6px 6px;
+}
+html[data-tau-swarm] #tab-graph :is(.player-row, .seg, .pill, [role="tablist"]) :is(button, select, input, [role="tab"], [role="radio"]),
+html[data-tau-swarm] #tab-graph :is(.seg, .pill, select, #replay-live) {
+  border-radius: 0 !important;
+  font-family: var(--sw-mono);
+}
+html[data-tau-swarm] #tab-graph :is(.player-row, .seg, [role="tablist"]) :is(button[aria-pressed="true"], button.active, [role="tab"][aria-selected="true"]) {
+  background: var(--tau-sw-text);
+  color: var(--tau-sw-bg);
+  border-color: var(--tau-sw-text);
+}
+html[data-tau-swarm] #graph .node-box { rx:0;ry:0; }
+html[data-tau-swarm] #graph .node-label { font-family:var(--tau-sw-display); }
+html[data-tau-swarm] #graph .edge { stroke:var(--tau-sw-muted); }
+html[data-tau-swarm] #graph .edge:is(.cur,.pulse) { stroke:var(--tau-sw-signal-text); }
+html[data-tau-swarm] #graph .node.hot .node-box { stroke:var(--tau-sw-signal-text); }
+html[data-tau-swarm] :is(.edge.pulse,.beewrap canvas) { animation:none!important; }
+
+html[data-tau-swarm] .o2-mav:has([data-tau-swarm-mark="totem"]) .beebox,
+html[data-tau-swarm] .msg-av:has([data-tau-swarm-mark="post-totem"]) img,
+html[data-tau-swarm] #graph .node:has(.tau-graph-totem) .node-bee { opacity:0; }
+html[data-tau-swarm] :is(.o2-mav,.msg-av) > [data-tau-swarm-mark] {
+  position:absolute; inset:0; display:grid; place-items:center; margin:0; background:var(--sw-muted);
+}
+html[data-tau-swarm] .msg-av { position:relative; }
+html[data-tau-swarm] .tau-graph-totem { color:var(--tau-sw-signal-text); pointer-events:none; }
+html[data-tau-swarm] .tau-graph-number { text-anchor:end; fill:var(--tau-sw-muted);font:700 7px var(--sw-mono);pointer-events:none; }
+html[data-tau-swarm] #graph .edge[data-tau-weight="1"] { stroke-width:1px; }
+html[data-tau-swarm] #graph .edge[data-tau-weight="2"] { stroke-width:2px; }
+html[data-tau-swarm] #graph .edge[data-tau-weight="3"] { stroke-width:3px; }
+
+html[data-tau-swarm] :is(.swarm-title,[data-tau-swarm-mark="header"]) {
+  font-family:"Tau Wide","Tau Interface","PingFang SC",sans-serif;
+  font-weight:800;
+  letter-spacing:-.01em;
+}
+html[data-tau-swarm] :is(.o2-msec,.o2-mret) {
+  display:flex; align-items:center; gap:8px;
+  font-family:"Tau Label","PingFang SC",monospace; text-transform:uppercase;
+}
+html[data-tau-swarm] .o2-mret::after {
+  content:""; flex:1; height:1px; background:var(--sw-border);
+}
+html[data-tau-swarm] :is(.o2-mav,.msg-av,.o2-tile,.o2-onb-i):has([data-tau-swarm-mark]) {
+  background:var(--sw-muted)!important; border-radius:0!important;
+}
+html[data-tau-swarm] .beebox:has([data-tau-swarm-mark="sprite-totem"]) > :not([data-tau-swarm-owned]),
+html[data-tau-swarm] .o2-onb-i:has([data-tau-swarm-mark="intro-totem"]) > img,
+html[data-tau-swarm] .hv-row:has([data-tau-swarm-mark="map-totem"]) > img { visibility:hidden; }
+html[data-tau-swarm] .beebox > [data-tau-swarm-mark="sprite-totem"] {
+  position:absolute; inset:0; display:grid; place-items:center; color:var(--tau-sw-signal-text); pointer-events:none;
+}
+html[data-tau-swarm] :is(.o2-onb-i,.hv-row):has(> [data-tau-swarm-mark]) { position:relative; }
+html[data-tau-swarm] [data-tau-swarm-mark="intro-totem"] { position:absolute; inset:0; display:grid; place-items:center; }
+html[data-tau-swarm] [data-tau-swarm-mark="map-totem"] { position:absolute; inset-inline-start:10px; top:50%; transform:translateY(-50%); }
+html[data-tau-swarm] :is(.hv-dot,.o2-mdot,.live-dot) { border-radius:0!important; }
+html[data-tau-swarm] .o2-mdot {
+  border:1px solid var(--sw-card) !important;
+  box-shadow:0 0 0 1px var(--sw-border) !important;
+}
+html[data-tau-swarm] .o2-mrow[data-tau-status="working"] .o2-mdot { background:var(--tau-sw-signal-text) !important; }
+html[data-tau-swarm] .o2-mrow:is([data-tau-status="approval"],[data-tau-status="paused"]) .o2-mdot { background:var(--tau-sw-warn-bg) !important; }
+html[data-tau-swarm] .o2-mrow[data-tau-status="stalled"] .o2-mdot { background:var(--tau-sw-danger) !important; }
+html[data-tau-swarm] .o2-mrow[data-tau-status="done"] .o2-mdot { background:var(--tau-sw-secondarySignal) !important; }
+html[data-tau-swarm] .tau-sw-status[data-state="stalled"] {
+  color:var(--tau-sw-danger);
+  border:1px solid var(--tau-sw-danger);
+  background:color-mix(in srgb, var(--tau-sw-danger) 12%, var(--sw-card));
+  --tau-glyph-cut:var(--sw-card);
+}
+
+/* MK.III.6 · slab header poster + kit chevron micro-texture, wide numbers, safety-amber ACTION card */
+html[data-tau-swarm] .header-row {
+  position:relative;
+  background:var(--tau-sw-slab-bg); color:var(--tau-sw-slab-fg); border-bottom:0; padding:9px 12px; gap:8px;
+  background-image:repeating-linear-gradient(135deg, color-mix(in srgb, var(--tau-sw-slab-fg) 8%, transparent) 0 6px, transparent 6px 14px);
+  background-size:96px 100%; background-position:right center; background-repeat:no-repeat;
+  --sw-fg:var(--tau-sw-slab-fg) !important; --sw-fg-2:var(--tau-sw-slab-fg) !important;
+  --sw-fg-muted:var(--tau-sw-slab-fg) !important; --sw-fg-faint:var(--tau-sw-slab-fg) !important;
+}
+html[data-tau-swarm] .header-row .swarm-title {
+  min-width:0; color:var(--tau-sw-slab-fg); font-size:clamp(15px,3.2vw,19px);
+}
+html[data-tau-swarm] .header-row .live {
+  flex:none; gap:5px; white-space:nowrap; font:700 11px/1.2 "Tau Label",monospace;
+}
+html[data-tau-swarm] .header-row [data-tau-swarm-mark="header"] { background:var(--tau-sw-slab-fg); color:var(--tau-sw-slab-bg); }
+html[data-tau-swarm] .header-row .live-dot { width:5px; height:5px; background:var(--tau-sw-slab-fg); }
+html[data-tau-swarm] [data-tau-swarm-mark="number"] {
+  background:none; color:var(--ribbon, var(--tau-sw-muted)); padding:0 2px 0 0;
+  font:800 15px/1 "Tau Wide","Tau Label",monospace; letter-spacing:-.01em;
+}
+html[data-tau-swarm] [data-testid="swarm-tabs"] {
+  gap:clamp(3px,1.5vw,12px); overflow-x:auto; scrollbar-width:thin;
+}
+html[data-tau-swarm] .tab { flex:none; padding-inline:10px; }
+@media(max-width:380px) {
+  html[data-tau-swarm] .tab { padding-inline:7px; }
+}
+html[data-tau-swarm] .tab[aria-selected="true"] { background:var(--tau-sw-text); color:var(--tau-sw-bg); border-bottom-color:transparent; }
+html[data-tau-swarm] :is(.o2-msec,.o2-mret) { color:var(--tau-sw-faint); letter-spacing:.05em; }
+html[data-tau-swarm] .pane .o2-mrow[data-tau-status="approval"] {
+  --ribbon:var(--tau-sw-warn-fg);
+  background:var(--tau-sw-warn-bg); box-shadow:inset 3px 0 var(--tau-sw-warn-fg);
+  --sw-card:var(--tau-sw-warn-bg) !important;
+  --sw-muted:color-mix(in srgb, var(--tau-sw-warn-fg) 14%, var(--tau-sw-warn-bg)) !important;
+  --tau-glyph-cut:var(--tau-sw-warn-bg);
+  --sw-fg:var(--tau-sw-warn-fg) !important; --sw-fg-2:var(--tau-sw-warn-fg) !important;
+  --sw-fg-muted:var(--tau-sw-warn-fg) !important; --sw-fg-faint:var(--tau-sw-warn-fg) !important;
+  color:var(--tau-sw-warn-fg);
+}
+html[data-tau-swarm] .pane .o2-mrow[data-tau-status="approval"] :is([data-tau-swarm-mark="number"],.o2-mts,.o2-mstat) { color:var(--tau-sw-warn-fg); opacity:1; }
+html[data-tau-swarm] .pane .o2-mrow[data-tau-status="approval"] .tau-sw-status { background:var(--tau-sw-warn-fg); color:var(--tau-sw-warn-bg); --tau-glyph-cut:var(--tau-sw-warn-fg); }
+html[data-tau-swarm] .pane .o2-mrow[data-tau-status="approval"] :is(.o2-mav,[data-tau-swarm-mark="totem"]) { color:var(--tau-sw-warn-fg); }
+html[data-tau-swarm] .pane .o2-mrow[data-tau-status="stalled"] { background-size:3px 100%; }
+
+/* Native Overview disclosures keep their names, counts, and click targets. */
+html[data-tau-swarm] [data-tau-overview] :is(.o2-prog,.o2-th,.o2-lead,.o2-card,.o2-tile,.o2-wchip) {
+  border-radius:0; box-shadow:none;
+}
+html[data-tau-swarm] [data-tau-overview] :is(.o2-prog,.o2-th,.o2-lead,.o2-card) {
+  border:1px solid var(--sw-border);
+}
+html[data-tau-swarm] [data-tau-overview] .o2-prog {
+  border-inline-start:3px solid var(--tau-sw-signal-text);
+}
+html[data-tau-swarm] [data-tau-overview] .o2-progt b {
+  font:800 18px/1 "Tau Wide","Tau Label",monospace;
+}
+html[data-tau-swarm] [data-tau-overview] .o2-progh:has([data-tau-swarm-mark="overview-done"]) .o2-ring.full { display:none; }
+html[data-tau-swarm] [data-tau-swarm-mark="overview-done"] { display:inline-flex; color:var(--tau-sw-signal-text); }
+html[data-tau-swarm] [data-tau-overview] .o2-h {
+  display:flex; align-items:center; gap:8px; color:var(--tau-sw-text); letter-spacing:.06em;
+  font:700 11px/1.3 "Tau Label","PingFang SC",monospace; text-transform:uppercase;
+}
+html[data-tau-swarm] [data-tau-overview] .o2-h::after {
+  content:""; height:1px; flex:1; background:var(--sw-border);
+}
+html[data-tau-swarm] [data-tau-swarm-mark="overview-count"] {
+  order:1; padding:1px 6px; color:var(--tau-sw-bg); background:var(--tau-sw-text);
+  clip-path:polygon(3px 0, 100% 0, 100% calc(100% - 3px), calc(100% - 3px) 100%, 0 100%, 0 3px);
+}
+html[data-tau-swarm] [data-tau-overview] :is(.o2-thd,.o2-mbar) { border-radius:0; }
+html[data-tau-swarm] [data-tau-overview] .o2-mbar { width:48px; height:6px; }
+html[data-tau-swarm] [data-tau-overview] .o2-mbar, html[data-tau-swarm] [data-tau-overview] .o2-mbar > i {
+  -webkit-mask-image:repeating-linear-gradient(to right,#000 0 4px,transparent 4px 5px);
+  mask-image:repeating-linear-gradient(to right,#000 0 4px,transparent 4px 5px);
+}
+html[data-tau-swarm] [data-tau-overview] :is(.o2-thc,.o2-lb > b,.o2-who) { font-family:var(--sw-mono); }
+html[data-tau-swarm] [data-tau-overview] :is(.o2-lb,.o2-cb) > b { display:inline; overflow-wrap:anywhere; }
+html[data-tau-swarm] [data-tau-overview] :is(.o2-lb,.o2-cb) > [data-tau-swarm-mark="number"] {
+  display:inline; margin-inline-end:6px; vertical-align:baseline;
+  font:700 11px/1 "Tau Label",monospace;
+}
